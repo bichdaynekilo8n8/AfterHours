@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily After Hours SQLite backup
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=20min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

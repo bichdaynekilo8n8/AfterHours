@@ -1,0 +1,34 @@
+[Unit]
+Description=After Hours Discord Bot
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+User=after-hours
+Group=after-hours
+WorkingDirectory=/opt/after-hours/current
+Environment=NODE_ENV=production
+Environment=DOTENV_CONFIG_PATH=/etc/after-hours/bot.env
+Environment=DB_PATH=/var/lib/after-hours/after-hours.sqlite
+Environment=TRANSCRIPT_DIR=/var/lib/after-hours/transcripts
+Environment=LOG_DIR=/var/lib/after-hours/logs
+Environment=FFMPEG_PATH=/usr/bin/ffmpeg
+Environment=HEALTH_ENABLED=true
+Environment=HTTP_HOST=127.0.0.1
+Environment=PORT=3000
+ExecStart=/usr/local/bin/node --max-old-space-size=256 index.js
+Restart=on-failure
+RestartSec=15s
+TimeoutStopSec=40s
+StateDirectory=after-hours
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

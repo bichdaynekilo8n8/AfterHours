@@ -1,0 +1,20 @@
+[Unit]
+Description=Snapshot After Hours SQLite
+ConditionPathExists=/var/lib/after-hours/after-hours.sqlite
+
+[Service]
+Type=oneshot
+User=after-hours
+Group=after-hours
+WorkingDirectory=/opt/after-hours/current
+Environment=DB_PATH=/var/lib/after-hours/after-hours.sqlite
+Environment=BACKUP_DIR=/var/lib/after-hours/backups
+ExecStart=/usr/local/bin/node scripts/database.js backup
+TimeoutStartSec=10min
+StateDirectory=after-hours
+UMask=0077
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

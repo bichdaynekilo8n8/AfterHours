@@ -1,0 +1,46 @@
+{
+  "name": "after-hours-bot",
+  "version": "4.0.0",
+  "private": true,
+  "description": "After Hours Discord community bot with moderation, tickets, temporary voice and multi-source music",
+  "main": "index.js",
+  "type": "commonjs",
+  "files": [
+    "/index.js",
+    "/src/**/*.js",
+    "/src/dashboard/public/app.css",
+    "/src/dashboard/public/botchat.css",
+    "/src/dashboard/public/index.html",
+    "/scripts/*.js",
+    "/deploy/*",
+    "/tests/*.test.js",
+    "/.env.example",
+    "/.gitignore",
+    "/AGENTS.md",
+    "/STABILITY_TRACKER.md",
+    "/CHANGELOG.md",
+    "/START_BOT.bat"
+  ],
+  "scripts": {
+    "start": "node index.js",
+    "check": "node scripts/check.js",
+    "test": "node --test tests/*.test.js",
+    "verify": "npm run check && npm test",
+    "music:doctor": "node scripts/music-doctor.js",
+    "db:backup": "node scripts/database.js backup",
+    "db:check": "node scripts/database.js check",
+    "db:restore": "node scripts/database.js restore"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "discord-player": "^7.2.0",
+    "@discord-player/extractor": "^7.2.0",
+    "discord-player-youtubedlp": "^1.2.4",
+    "@discordjs/voice": "^0.19.2",
+    "ffmpeg-static": "^5.2.0"
+  }
+}
